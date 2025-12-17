@@ -66,12 +66,12 @@ if __name__ == '__main__':
             if ext in exts:
                 os.makedirs(os.path.join(WORK_DIR, folder_name), exist_ok=True)
                 os.rename(file, os.path.join(WORK_DIR, folder_name, filename))
-                print(f"Файл {file} перенесен в папку {os.path.join(WORK_DIR, folder_name)}")
+                sys.stdout.write(f"Файл {file} перенесен в папку {os.path.join(WORK_DIR, folder_name)}\n")
                 break
         else:
             os.makedirs(os.path.join(WORK_DIR, 'Other'), exist_ok=True)
             os.rename(file, os.path.join(WORK_DIR, 'Other', filename))
-            print(f"Файл {file} перенесен в папку {os.path.join(WORK_DIR, 'Other')}")
+            sys.stdout.write(f"Файл {file} перенесен в папку {os.path.join(WORK_DIR, 'Other')}\n")
 
     # Удаление пустых папок, оставшихся после переноса файлов
     remove_empty_dirs(WORK_DIR)
